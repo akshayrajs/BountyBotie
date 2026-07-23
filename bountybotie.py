@@ -1,7 +1,21 @@
 #!/usr/bin/env python3
 """
+╔═══════════════════════════════════╗
+║                                   ║
+║     🤖 BOUNTYBOTIE 🤖            ║
+║     Subdomain Hunter              ║
+║                                   ║
+║   ⚡ Fast | 🎯 Accurate | 💪 Powerful  ║
+║                                   ║
+╚═══════════════════════════════════╝
+
 STANDALONE Subdomain Enumeration Tool
 Real-time tool output with live verbosity
+
+Usage:
+    python3 bountybotie.py example.com
+    python3 bountybotie.py example.com -w -v
+    python3 bountybotie.py example.com -s -o /custom/path
 """
 
 import subprocess
@@ -262,8 +276,20 @@ class SubdomainEnumerator:
 
     def enumerate_all(self) -> Set[str]:
         """Run ALL tools SEQUENTIALLY with LIVE OUTPUT"""
-        print(f"\n{'='*70}")
-        print(f"STANDALONE SUBDOMAIN ENUMERATION - LIVE OUTPUT")
+        # Print cute ASCII art banner
+        banner = """
+    ╔═══════════════════════════════════╗
+    ║                                   ║
+    ║     🤖 BOUNTYBOTIE 🤖            ║
+    ║     Subdomain Hunter              ║
+    ║                                   ║
+    ║   ⚡ Fast | 🎯 Accurate | 💪 Powerful  ║
+    ║                                   ║
+    ╚═══════════════════════════════════╝
+        """
+        print(banner)
+        print(f"{'='*70}")
+        print(f"SUBDOMAIN ENUMERATION - LIVE OUTPUT")
         print(f"Target: {self.target}")
         print(f"Mode: {'SILENT' if self.silent else 'VERBOSE'}")
         print(f"Note: Press Ctrl+C on any tool to stop and save results")

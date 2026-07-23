@@ -1,5 +1,20 @@
 # BountyBotie 🤖
 
+```
+    ╔═══════════════════════════════════╗
+    ║                                   ║
+    ║     ╭─────────────────────────╮   ║
+    ║     │  🤖 BOUNTYBOTIE 🤖    │   ║
+    ║     │                       │   ║
+    ║     │  Subdomain Hunter     │   ║
+    ║     │  Multi-Tool Edition   │   ║
+    ║     ╰─────────────────────────╯   ║
+    ║                                   ║
+    ║   ⚡ Fast  🎯 Accurate  💪 Powerful   ║
+    ║                                   ║
+    ╚═══════════════════════════════════╝
+```
+
 **Standalone Multi-Tool Subdomain Enumeration with Real-Time Output**
 
 Combine **4 powerful subdomain enumeration tools** in one script:
