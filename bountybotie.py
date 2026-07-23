@@ -81,7 +81,7 @@ class SubdomainEnumerator:
         return filtered
 
     def _run_tool_live(self, tool: str, cmd: List[str]) -> Set[str]:
-        """Run tool and capture LIVE output + return results"""
+        """Run tool, stream output live, extract ONLY subdomains"""
         subdomains = set()
         output_lines = []
 
@@ -100,18 +100,26 @@ class SubdomainEnumerator:
                 if line:
                     print(line)  # Live output to terminal
                     output_lines.append(line)
-                    # Extract subdomains from output
-                    if self.target in line and '.' in line:
-                        subdomains.add(line)
 
             process.wait()
 
-            # Clean up subdomains (remove duplicates, invalid entries)
+            # Extract clean subdomains from output
             cleaned = set()
-            for sub in subdomains:
-                sub = sub.strip().strip('[](),"\'')
-                if sub and '.' in sub and self.target in sub:
-                    cleaned.add(sub)
+            for line in output_lines:
+                line = line.strip().strip('[](),"\'')
+
+                # Skip common non-domain lines
+                if not line or len(line) < 3:
+                    continue
+                if any(x in line.lower() for x in ['error', 'warning', 'found', 'scanning', 'running', '[', ']', 'using', 'module', 'searching', 'trying']):
+                    continue
+
+                # Check if it looks like a subdomain
+                if '.' in line and self.target in line:
+                    # Clean special characters
+                    subdomain = line.strip('*').strip()
+                    if subdomain and subdomain != self.target:
+                        cleaned.add(subdomain)
 
             return cleaned
 
@@ -171,7 +179,7 @@ class SubdomainEnumerator:
         self._print(f"$ amass enum -active -d {self.target} -brute (120min timeout)", "INFO")
         self._print(f"⚡ Press Ctrl+C anytime to stop and save current results\n", "INFO")
 
-        subdomains = set()
+        output_lines = []
         process = None
 
         try:
@@ -187,8 +195,7 @@ class SubdomainEnumerator:
             for line in iter(process.stdout.readline, ''):
                 if line.strip():
                     print(line.rstrip())  # Live output
-                    if self.target in line:
-                        subdomains.add(line.strip())
+                    output_lines.append(line.strip())
 
             process.wait(timeout=7200)  # 120 minutes
 
@@ -202,13 +209,8 @@ class SubdomainEnumerator:
                 except subprocess.TimeoutExpired:
                     process.kill()
 
-            # Show what we collected
-            cleaned = set()
-            for sub in subdomains:
-                sub = sub.strip()
-                if sub and self.target in sub and '.' in sub:
-                    cleaned.add(sub)
-
+            # Extract clean subdomains
+            cleaned = self._extract_subdomains_from_lines(output_lines)
             self._print(f"\n📊 Saved {len(cleaned)} subdomains collected so far", "SUCCESS")
             self.results_by_tool['amass'] = cleaned
 
@@ -228,11 +230,7 @@ class SubdomainEnumerator:
             if process:
                 process.kill()
             self._print(f"\n⏱ amass timeout at 120min", "WARN")
-            cleaned = set()
-            for sub in subdomains:
-                sub = sub.strip()
-                if sub and self.target in sub and '.' in sub:
-                    cleaned.add(sub)
+            cleaned = self._extract_subdomains_from_lines(output_lines)
             self.results_by_tool['amass'] = cleaned
             return cleaned
 
@@ -241,14 +239,29 @@ class SubdomainEnumerator:
             return set()
 
         # Normal completion
-        cleaned = set()
-        for sub in subdomains:
-            sub = sub.strip()
-            if sub and self.target in sub and '.' in sub:
-                cleaned.add(sub)
-
+        cleaned = self._extract_subdomains_from_lines(output_lines)
         self.results_by_tool['amass'] = cleaned
         self._print(f"\n✓ amass completed: {len(cleaned)} subdomains", "SUCCESS")
+        return cleaned
+
+    def _extract_subdomains_from_lines(self, lines: List[str]) -> Set[str]:
+        """Extract clean subdomains from raw output lines"""
+        cleaned = set()
+        for line in lines:
+            line = line.strip().strip('[](),"\'')
+
+            # Skip common non-domain lines
+            if not line or len(line) < 3:
+                continue
+            if any(x in line.lower() for x in ['error', 'warning', 'found', 'scanning', 'running', '[', ']', 'using', 'module', 'searching']):
+                continue
+
+            # Check if it looks like a subdomain
+            if '.' in line and self.target in line:
+                subdomain = line.strip('*').strip()
+                if subdomain and subdomain != self.target:
+                    cleaned.add(subdomain)
+
         return cleaned
 
     def run_bbot(self) -> Set[str]:
