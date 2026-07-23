@@ -1,18 +1,13 @@
 # BountyBotie 🤖
 
 ```
-    ╔═══════════════════════════════════╗
-    ║                                   ║
-    ║     ╭─────────────────────────╮   ║
-    ║     │  🤖 BOUNTYBOTIE 🤖    │   ║
-    ║     │                       │   ║
-    ║     │  Subdomain Hunter     │   ║
-    ║     │  Multi-Tool Edition   │   ║
-    ║     ╰─────────────────────────╯   ║
-    ║                                   ║
-    ║   ⚡ Fast  🎯 Accurate  💪 Powerful   ║
-    ║                                   ║
-    ╚═══════════════════════════════════╝
+____   __   _  _  __ _  ____  _  _        ____   __  ____  __  ____ 
+(  _ \ /  \ / )( \(  ( \(_  _)( \/ )      (  _ \ /  \(_  _)(  )(  __)
+ ) _ ((  O )) \/ (/    /  )(   )  /        ) _ ((  O ) )(   )(  ) _) 
+(____/ \__/ \____/\_)__) (__) (__/        (____/ \__/ (__) (__)(____) 
+
+         SUBDOMAIN ENUMERATION TOOL
+      🚀 Fast | 🎯 Accurate | 💪 Powerful
 ```
 
 **Standalone Multi-Tool Subdomain Enumeration with Real-Time Output**

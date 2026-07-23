@@ -1,13 +1,9 @@
 #!/usr/bin/env python3
 """
-╔═══════════════════════════════════╗
-║                                   ║
-║     🤖 BOUNTYBOTIE 🤖            ║
-║     Subdomain Hunter              ║
-║                                   ║
-║   ⚡ Fast | 🎯 Accurate | 💪 Powerful  ║
-║                                   ║
-╚═══════════════════════════════════╝
+____   __   _  _  __ _  ____  _  _        ____   __  ____  __  ____
+(  _ \ /  \ / )( \(  ( \(_  _)( \/ )      (  _ \ /  \(_  _)(  )(  __)
+ ) _ ((  O )) \/ (/    /  )(   )  /        ) _ ((  O ) )(   )(  ) _)
+(____/ \__/ \____/\_)__) (__) (__/        (____/ \__/ (__) (__)(____)
 
 STANDALONE Subdomain Enumeration Tool
 Real-time tool output with live verbosity
@@ -276,16 +272,15 @@ class SubdomainEnumerator:
 
     def enumerate_all(self) -> Set[str]:
         """Run ALL tools SEQUENTIALLY with LIVE OUTPUT"""
-        # Print cute ASCII art banner
+        # Print epic ASCII art banner
         banner = """
-    ╔═══════════════════════════════════╗
-    ║                                   ║
-    ║     🤖 BOUNTYBOTIE 🤖            ║
-    ║     Subdomain Hunter              ║
-    ║                                   ║
-    ║   ⚡ Fast | 🎯 Accurate | 💪 Powerful  ║
-    ║                                   ║
-    ╚═══════════════════════════════════╝
+____   __   _  _  __ _  ____  _  _        ____   __  ____  __  ____
+(  _ \ /  \ / )( \(  ( \(_  _)( \/ )      (  _ \ /  \(_  _)(  )(  __)
+ ) _ ((  O )) \/ (/    /  )(   )  /        ) _ ((  O ) )(   )(  ) _)
+(____/ \__/ \____/\_)__) (__) (__/        (____/ \__/ (__) (__)(____)
+
+         SUBDOMAIN ENUMERATION TOOL
+      🚀 Fast | 🎯 Accurate | 💪 Powerful
         """
         print(banner)
         print(f"{'='*70}")
