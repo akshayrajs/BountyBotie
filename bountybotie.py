@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """
-____   __   _  _  __ _  ____  _  _        ____   __  ____  __  ____
+ ____   __   _  _  __ _  ____  _  _        ____   __  ____  __  ____
 (  _ \ /  \ / )( \(  ( \(_  _)( \/ )      (  _ \ /  \(_  _)(  )(  __)
  ) _ ((  O )) \/ (/    /  )(   )  /        ) _ ((  O ) )(   )(  ) _)
 (____/ \__/ \____/\_)__) (__) (__/        (____/ \__/ (__) (__)(____)
 
-STANDALONE Subdomain Enumeration Tool
+STANDALONE Web Exploitation Tool
 Real-time tool output with live verbosity
 
 Usage:
@@ -263,7 +263,7 @@ class SubdomainEnumerator:
 
         subdomains = self._run_tool_live(
             "bbot",
-            ["bbot", "-t", self.target, "-p", "subdomain-enum"]
+            ["bbot", "-t", self.target, "-p", "subdomain-enum", "-y"]
         )
 
         self.results_by_tool['bbot'] = subdomains
@@ -274,13 +274,12 @@ class SubdomainEnumerator:
         """Run ALL tools SEQUENTIALLY with LIVE OUTPUT"""
         # Print epic ASCII art banner
         banner = """
-____   __   _  _  __ _  ____  _  _        ____   __  ____  __  ____
+ ____   __   _  _  __ _  ____  _  _        ____   __  ____  __  ____
 (  _ \ /  \ / )( \(  ( \(_  _)( \/ )      (  _ \ /  \(_  _)(  )(  __)
  ) _ ((  O )) \/ (/    /  )(   )  /        ) _ ((  O ) )(   )(  ) _)
 (____/ \__/ \____/\_)__) (__) (__/        (____/ \__/ (__) (__)(____)
 
-         SUBDOMAIN ENUMERATION TOOL
-      🚀 Fast | 🎯 Accurate | 💪 Powerful
+         Web Exploitation Tool
         """
         print(banner)
         print(f"{'='*70}")

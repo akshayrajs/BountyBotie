@@ -1,13 +1,12 @@
 # BountyBotie 🤖
 
 ```
-____   __   _  _  __ _  ____  _  _        ____   __  ____  __  ____ 
+ ____   __   _  _  __ _  ____  _  _        ____   __  ____  __  ____ 
 (  _ \ /  \ / )( \(  ( \(_  _)( \/ )      (  _ \ /  \(_  _)(  )(  __)
  ) _ ((  O )) \/ (/    /  )(   )  /        ) _ ((  O ) )(   )(  ) _) 
 (____/ \__/ \____/\_)__) (__) (__/        (____/ \__/ (__) (__)(____) 
 
-         SUBDOMAIN ENUMERATION TOOL
-      🚀 Fast | 🎯 Accurate | 💪 Powerful
+         Web Exploitation Tool
 ```
 
 **Standalone Multi-Tool Subdomain Enumeration with Real-Time Output**
