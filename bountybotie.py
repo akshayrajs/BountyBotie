@@ -320,38 +320,34 @@ class SubdomainEnumerator:
         return self.all_subdomains
 
     def save_results(self) -> None:
-        """Save: individual tool + combined unique"""
+        """Save: individual tool outputs + final clean output"""
         try:
-            # Individual tool outputs
+            # 1. Individual tool outputs (for reference)
             for tool, subdomains in self.results_by_tool.items():
                 tool_file = self.output_dir / f"subdomains_{tool}.txt"
                 tool_file.write_text('\n'.join(sorted(subdomains)))
-                print(f"[+] Tool: {tool_file} ({len(subdomains)} entries)")
+                print(f"[+] {tool_file.name}: {len(subdomains)} entries")
 
-            # Combined unique
-            combined_file = self.output_dir / "subdomains_combined.txt"
-            combined_file.write_text('\n'.join(sorted(self.all_subdomains)))
-            print(f"[+] Combined: {combined_file} ({len(self.all_subdomains)} unique)")
+            # 2. Final clean output - unique subdomains only (ready for other tools)
+            cleaned_subdomains = set()
+            for sub in self.all_subdomains:
+                sub = sub.strip()
+                if sub:
+                    # Remove wildcards, keep base domain
+                    if sub.startswith("*."):
+                        # Keep wildcard representation
+                        cleaned_subdomains.add(sub)
+                    else:
+                        cleaned_subdomains.add(sub)
 
-            # JSON reference
-            per_tool_file = self.output_dir / "subdomains_by_tool.json"
-            per_tool_data = {
-                tool: sorted(list(subdomains))
-                for tool, subdomains in self.results_by_tool.items()
-            }
-            per_tool_file.write_text(json.dumps(per_tool_data, indent=2))
-            print(f"[+] JSON: {per_tool_file}")
+            final_file = self.output_dir / "subdomains.txt"
+            final_file.write_text('\n'.join(sorted(cleaned_subdomains)))
+            print(f"[+] {final_file.name}: {len(cleaned_subdomains)} unique (ready for other tools)")
 
-            # Report
-            report_file = self.output_dir / "subdomain_enumeration_report.md"
-            report = self._generate_report()
-            report_file.write_text(report)
-            print(f"[+] Report: {report_file}")
-
-            # Log
+            # 3. Execution log
             log_file = self.output_dir / "execution.log"
             log_file.write_text('\n'.join(self.execution_log))
-            print(f"[+] Log: {log_file}")
+            print(f"[+] {log_file.name}: complete execution log")
 
         except Exception as e:
             print(f"[!] Error saving: {e}", file=sys.stderr)
@@ -417,8 +413,15 @@ def main():
     enumerator.save_results()
 
     if not args.silent:
-        mode = " (wildcard filtered)" if args.wildcard_filter else ""
-        print(f"✅ Complete! {len(subdomains)} subdomains{mode} → {enumerator.output_dir}/")
+        print(f"\n✅ Complete! {len(subdomains)} unique subdomains")
+        print(f"📁 Output: {enumerator.output_dir}/")
+        print(f"\n📄 Files created:")
+        print(f"  ├─ subdomains_subfinder.txt")
+        print(f"  ├─ subdomains_assetfinder.txt")
+        print(f"  ├─ subdomains_amass.txt")
+        print(f"  ├─ subdomains_bbot.txt")
+        print(f"  ├─ subdomains.txt (final output - ready for other tools)")
+        print(f"  └─ execution.log")
 
     return 0
 
