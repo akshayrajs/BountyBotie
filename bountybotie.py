@@ -82,7 +82,6 @@ class SubdomainEnumerator:
 
     def _run_tool_live(self, tool: str, cmd: List[str]) -> Set[str]:
         """Run tool, stream output live, extract ONLY subdomains"""
-        subdomains = set()
         output_lines = []
 
         try:
@@ -106,17 +105,18 @@ class SubdomainEnumerator:
             # Extract clean subdomains from output
             cleaned = set()
             for line in output_lines:
+                # Basic cleanup
                 line = line.strip().strip('[](),"\'')
 
-                # Skip common non-domain lines
                 if not line or len(line) < 3:
                     continue
-                if any(x in line.lower() for x in ['error', 'warning', 'found', 'scanning', 'running', '[', ']', 'using', 'module', 'searching', 'trying']):
+
+                # Skip obvious noise: lines with timestamps, progress, or metadata
+                if any(x in line.lower() for x in ['[', ']', '%', 'found ', 'scanning', 'module', 'data source']):
                     continue
 
-                # Check if it looks like a subdomain
+                # Check if it looks like a subdomain (contains dot and target)
                 if '.' in line and self.target in line:
-                    # Clean special characters
                     subdomain = line.strip('*').strip()
                     if subdomain and subdomain != self.target:
                         cleaned.add(subdomain)
@@ -250,10 +250,11 @@ class SubdomainEnumerator:
         for line in lines:
             line = line.strip().strip('[](),"\'')
 
-            # Skip common non-domain lines
             if not line or len(line) < 3:
                 continue
-            if any(x in line.lower() for x in ['error', 'warning', 'found', 'scanning', 'running', '[', ']', 'using', 'module', 'searching']):
+
+            # Skip obvious noise: lines with timestamps, progress, or metadata
+            if any(x in line.lower() for x in ['[', ']', '%', 'found ', 'scanning', 'module', 'data source']):
                 continue
 
             # Check if it looks like a subdomain
